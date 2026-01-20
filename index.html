@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rank Prompt - Google Cloud AI SEO & Answer Engine Optimization Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://www.gstatic.com/devrel-devsite/prod/v1748f5e7ed44dacae9f7e0c86d16b1c3f4065e4514695c07c65d2a37e4cf783d/cloud/images/favicons/onecloud/favicon.ico">
+    <style>
+        :root {
+            --google-blue: #4285f4;
+            --google-blue-dark: #3367d6;
+            --google-green: #34a853;
+            --google-red: #ea4335;
+            --google-yellow: #fbbc04;
+            --primary: #4285f4;
+            --primary-dark: #3367d6;
+            --secondary: #34a853;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --light-gray: #dadce0;
+            --gradient: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            --shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            --shadow-hover: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: white;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 22px;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--google-blue);
+            font-weight: 700;
+        }
+
+        .logo .google-badge {
+            background: var(--google-blue);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--google-blue);
+        }
+
+        .nav-links a.active {
+            color: var(--google-blue);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--google-blue);
+        }
+
+        .cta-button {
+            background: var(--google-blue);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            background: var(--google-blue-dark);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><path fill="%234285f4" fill-opacity="0.05" d="M400,0C179,0,0,179,0,400s179,400,400,400s400-179,400-400S621,0,400,0z M400,700c-165.7,0-300-134.3-300-300S234.3,100,400,100 s300,134.3,300,300S565.7,700,400,700z"/></svg>') no-repeat;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            color: var(--google-blue);
+        }
+
+        .hero h1 .google-cloud {
+            background: linear-gradient(45deg, #4285f4, #34a853, #fbbc04, #ea4335);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .hero .google-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f3f4;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .hero .google-badge i {
+            color: var(--google-blue);
+            margin-right: 8px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero .cta-button.secondary {
+            background: white;
+            color: var(--google-blue);
+            border: 1px solid var(--light-gray);
+        }
+
+        .hero .cta-button.secondary:hover {
+            background: #f8f9fa;
+            border-color: var(--google-blue);
+        }
+
+        /* Google Cloud Badge */
+        .google-cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: var(--gray);
+            margin: 10px 0;
+        }
+
+        .google-cloud-badge i {
+            color: var(--google-blue);
+            margin-right: 6px;
+        }
+
+        /* Features Section */
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f1f3f4;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8f0fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: var(--google-blue);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .google-product-tag {
+            display: inline-block;
+            background: #f1f3f4;
+            color: var(--google-blue);
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Google Cloud Integration Section */
+        .google-integration {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+            padding: 80px 0;
+        }
+
+        .integration-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .integration-text {
+            flex: 1;
+        }
+
+        .integration-image {
+            flex: 1;
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .google-cloud-architecture {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .architecture-item {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f3f4;
+        }
+
+        .architecture-item i {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--google-blue);
+        }
+
+        .architecture-item h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .architecture-item p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Google Cloud Products */
+        .google-products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .product-badge {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .product-badge:hover {
+            background: #e8f0fe;
+            border-color: var(--google-blue);
+            transform: translateY(-2px);
+        }
+
+        .product-badge i {
+            color: var(--google-blue);
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* Partners Section */
+        .partners {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .partner-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #f1f3f4;
+        }
+
+        .partner-card h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .partner-card ul {
+            text-align: left;
+            margin: 25px 0 30px;
+            list-style: none;
+        }
+
+        .partner-card ul li {
+            padding: 12px 0;
+            color: var(--gray);
+            font-size: 15px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .partner-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .partner-card ul li i {
+            color: var(--google-green);
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 50px auto 0;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f3f4;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--google-blue);
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #9aa0a6;
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-google {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .footer-google img {
+            height: 24px;
+            margin-right: 10px;
+            filter: brightness(0) invert(1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #3c4043;
+            color: #9aa0a6;
+            font-size: 14px;
+        }
+
+        /* Solution Qualification Badge */
+        .solution-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .solution-badge i {
+            margin-right: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: var(--shadow-hover);
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                z-index: 999;
+            }
+
+            .integration-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 140px 0 80px;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+
+            .google-cloud-architecture {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-chart-line" style="color: #4285f4; margin-right: 8px;"></i>
+                    Rank<span>Prompt</span>
+                    <span class="google-badge">Google Cloud Partner</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#features" class="active">Features</a>
+                    <a href="#google-integration">Google Cloud</a>
+                    <a href="#solution">Solution</a>
+                    <a href="#partners">Partners</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="cta-button" onclick="scrollToContact()">Get Started</button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+            <div class="mobile-nav" id="mobileNav" style="display: none;">
+                <a href="#features" onclick="toggleMobileMenu()">Features</a>
+                <a href="#google-integration" onclick="toggleMobileMenu()">Google Cloud</a>
+                <a href="#solution" onclick="toggleMobileMenu()">Solution</a>
+                <a href="#partners" onclick="toggleMobileMenu()">Partners</a>
+                <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+                <button class="cta-button" onclick="scrollToContact()">Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="solution-badge">
+                    <i class="fas fa-certificate"></i> Google Cloud Build Partner Solution
+                </div>
+                <h1>AI Search Visibility Platform <span>Built on <span class="google-cloud">Google Cloud</span></span></h1>
+                <p>Rank Prompt is the premier AI SEO platform built on <strong>Google Cloud</strong> to measure, track, and optimize your brand's visibility across AI-powered search assistants like ChatGPT, Gemini, Copilot, and Grok.</p>
+                
+                <div class="google-badge">
+                    <i class="fab fa-google"></i> Official Google Cloud Partner Solution
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="cta-button" onclick="scrollToContact()">
+                        <i class="fas fa-cloud"></i> Start Free Trial
+                    </button>
+                    <button class="cta-button secondary" onclick="scrollToSolution()">
+                        <i class="fas fa-info-circle"></i> Solution Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Google Cloud Powered Features</h2>
+                <p>Leveraging Google Cloud's advanced AI and data infrastructure to deliver enterprise-grade AI SEO insights</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Vertex AI Analysis</h3>
+                    <p>Utilizing Google Vertex AI to process and analyze millions of anonymized user prompts from AI assistants, identifying brand mentions and competitive gaps.</p>
+                    <span class="google-product-tag">Google Vertex AI</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>BigQuery Analytics</h3>
+                    <p>Powered by BigQuery for scalable trend analysis, historical benchmarking, and real-time dashboarding across massive datasets.</p>
+                    <span class="google-product-tag">Google BigQuery</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>GKE Global Scalability</h3>
+                    <p>Hosted on Google Kubernetes Engine (GKE) ensuring high availability, resilience, and low-latency access for international clients.</p>
+                    <span class="google-product-tag">Google Kubernetes Engine</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Built with Google Cloud Security Command Center and IAM to ensure enterprise-grade security, compliance, and privacy-by-design.</p>
+                    <span class="google-product-tag">Cloud Security</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Cloud Run Processing</h3>
+                    <p>Event-driven data processing with Cloud Run and Cloud Functions for cost-effective scaling of data ingestion and analysis loads.</p>
+                    <span class="google-product-tag">Cloud Run</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Looker Analytics</h3>
+                    <p>Embedded Looker analytics visualize insights directly within the platform, providing clear, actionable AI search performance reports.</p>
+                    <span class="google-product-tag">Looker (Google Cloud)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Cloud Integration Section -->
+    <section id="google-integration" class="google-integration">
+        <div class="container">
+            <div class="section-title">
+                <h2>Google Cloud Architecture Integration</h2>
+                <p>Rank Prompt leverages Google Cloud's complete stack to deliver secure, scalable AI search intelligence</p>
+            </div>
+            
+            <div class="integration-content">
+                <div class="integration-text">
+                    <h3>Built on Google Cloud Infrastructure</h3>
+                    <p>Rank Prompt is a cloud-native SaaS platform built entirely on Google Cloud. Our solution leverages Google Cloud's scalable and secure infrastructure to process and analyze AI search data at enterprise scale.</p>
+                    
+                    <div class="google-products">
+                        <div class="product-badge">
+                            <i class="fas fa-robot"></i> Vertex AI
+                        </div>
+                        <div class="product-badge">
+                            <i class="fas fa-database"></i> BigQuery
+                        </div>
+                        <div class="product-badge">
+                            <i class="fas fa-cube"></i> Google Kubernetes Engine
+                        </div>
+                        <div class="product-badge">
+                            <i class="fas fa-running"></i> Cloud Run
+                        </div>
+                        <div class="product-badge">
+                            <i class="fas fa-chart-line"></i> Looker
+                        </div>
+                        <div class="product-badge">
+                            <i class="fas fa-shield-alt"></i> Security Command Center
+                        </div>
+                    </div>
+                    
+                    <p>This Google Cloud foundation allows us to provide marketers with secure, real-time insights and actionable recommendations to optimize their presence in AI-powered search—shifting from traditional SEO to Answer Engine Optimization (AEO).</p>
+                </div>
+                
+                <div class="integration-image">
+                    <h4>Google Cloud Architecture</h4>
+                    <div class="google-cloud-architecture">
+                        <div class="architecture-item">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Data Ingestion</h4>
+                            <p>Cloud Pub/Sub & Cloud Storage</p>
+                        </div>
+                        <div class="architecture-item">
+                            <i class="fas fa-cogs"></i>
+                            <h4>AI Processing</h4>
+                            <p>Vertex AI & Cloud Functions</p>
+                        </div>
+                        <div class="architecture-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>Analytics</h4>
+                            <p>BigQuery & Looker</p>
+                        </div>
+                        <div class="architecture-item">
+                            <i class="fas fa-server"></i>
+                            <h4>Orchestration</h4>
+                            <p>Kubernetes Engine</p>
+                        </div>
+                        <div class="architecture-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Security</h4>
+                            <p>IAM & Security Command Center</p>
+                        </div>
+                        <div class="architecture-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h4>Delivery</h4>
+                            <p>Cloud Load Balancing & CDN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Qualification Section -->
+    <section id="solution">
+        <div class="container">
+            <div class="section-title">
+                <h2>Google Cloud Build Partner Solution</h2>
+                <p>Officially qualified as a Google Cloud Build Partner solution for AI-powered search analytics</p>
+            </div>
+            
+            <div class="partner-card">
+                <h3>Solution Qualification Details</h3>
+                <div class="google-cloud-badge" style="margin: 20px 0;">
+                    <i class="fab fa-google"></i> Solution Status: <strong>Generally Available (GA)</strong>
+                </div>
+                
+                <p><strong>Solution Name:</strong> Rank Prompt: AI Search Visibility & AEO Optimization Platform</p>
+                <p><strong>Solution Type:</strong> SaaS Application / Data & Analytics</p>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: var(--radius); margin: 25px 0;">
+                    <h4>Solution Description</h4>
+                    <p>Rank Prompt is an AI Search Visibility platform built on Google Cloud. We leverage <strong>Vertex AI</strong> to process and analyze millions of anonymized user prompts from AI assistants (including Gemini), identifying brand mentions and competitive gaps in AI-generated answers. Our core analytics pipeline runs on <strong>BigQuery</strong>, enabling scalable trend analysis and benchmarking for clients.</p>
+                    <p>The platform is served via <strong>Google Kubernetes Engine (GKE)</strong> for global reliability and uses <strong>Cloud Run</strong> for event-driven data processing. This Google Cloud foundation allows us to provide marketers with secure, real-time insights and actionable recommendations to optimize their presence in the future of AI-powered search.</p>
+                </div>
+                
+                <div style="text-align: left; margin: 25px 0;">
+                    <h4>Google Cloud Products Used:</h4>
+                    <ul style="margin-top: 15px;">
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> Vertex AI for machine learning and analysis</li>
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> BigQuery for data warehousing and analytics</li>
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> Google Kubernetes Engine for container orchestration</li>
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> Cloud Run for serverless compute</li>
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> Looker for business intelligence and dashboards</li>
+                        <li><i class="fas fa-check" style="color: var(--google-green);"></i> Cloud Security Command Center for security management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="partners">
+        <div class="container">
+            <div class="section-title">
+                <h2>Google Cloud Partner Program</h2>
+                <p>Join our partner ecosystem and leverage Google Cloud-powered AI SEO solutions</p>
+            </div>
+            <div class="partner-card">
+                <h2>Become a Founding Partner</h2>
+                <p>Earn 30% Lifetime Commission by joining the AI search revolution with Google Cloud technology</p>
+                
+                <div class="google-cloud-badge" style="margin: 20px 0;">
+                    <i class="fab fa-google-cloud"></i> Google Cloud Technology Partner
+                </div>
+                
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <strong>30% Lifetime Payouts</strong> - Earn ongoing revenue for every referral via PartnerStack with Google Cloud integration</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Built for Agencies</strong> - White-labeled assets, flexible attribution, and multi-client support on Google Cloud infrastructure</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Future-Proof Your Services</strong> - Add AI visibility scans, audits, and optimization to your retainer model using Google Cloud technology</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Google Cloud Co-Marketing</strong> - Access joint marketing opportunities and Google Cloud Partner benefits</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Technical Support</strong> - Get dedicated technical support for Google Cloud integration and optimization</li>
+                </ul>
+                <button class="cta-button" onclick="scrollToContact()" style="margin-top: 20px;">
+                    <i class="fas fa-handshake"></i> Join Google Cloud Partner Program
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us for Google Cloud Solution</h2>
+                <p>Get in touch to learn more about our Google Cloud Build Partner solution and start optimizing your AI search presence</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="company"><i class="fas fa-building"></i> Company Name</label>
+                        <input type="text" id="company" name="company" placeholder="Enter your company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest"><i class="fas fa-star"></i> I'm interested in:</label>
+                        <select id="interest" name="interest">
+                            <option value="google-cloud-trial">Google Cloud Solution Trial</option>
+                            <option value="demo">Product Demo with Google Cloud</option>
+                            <option value="partnership">Google Cloud Partnership</option>
+                            <option value="enterprise">Enterprise Google Cloud Solution</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your AI search visibility needs and Google Cloud requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%; padding: 14px;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Rank Prompt</h3>
+                    <p>The first AI SEO platform built on Google Cloud to measure, track, and optimize your visibility across AI tools & LLMs.</p>
+                    <p>Shifting focus from traditional SEO to Answer Engine Optimization (AEO).</p>
+                    <div class="footer-google">
+                        <i class="fab fa-google" style="font-size: 24px; margin-right: 10px;"></i>
+                        <span>Google Cloud Build Partner</span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Google Cloud Products</h3>
+                    <a href="#"><i class="fas fa-robot"></i> Vertex AI</a>
+                    <a href="#"><i class="fas fa-database"></i> BigQuery</a>
+                    <a href="#"><i class="fas fa-cube"></i> Kubernetes Engine</a>
+                    <a href="#"><i class="fas fa-running"></i> Cloud Run</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Security Center</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> ethan@rankprompt.us</p>
+                    <p><i class="fas fa-globe"></i> rankprompt.us</p>
+                    <p><i class="fas fa-building"></i> Rank Prompt LLC</p>
+                    <p><i class="fab fa-google"></i> Google Cloud Partner ID: [Your Partner ID]</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Target Markets</h3>
+                    <p><i class="fas fa-chart-line"></i> Digital Marketing Agencies</p>
+                    <p><i class="fas fa-users"></i> Enterprise Marketing Teams</p>
+                    <p><i class="fas fa-search"></i> SEO Professionals</p>
+                    <p><i class="fas fa-rocket"></i> Tech Startups</p>
+                    <p><i class="fas fa-cloud"></i> Google Cloud Customers</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Rank Prompt LLC. Built on Google Cloud. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 12px;">Google Cloud and the Google Cloud logo are trademarks of Google LLC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        function toggleMobileMenu() {
+            if (mobileNav.style.display === 'block') {
+                mobileNav.style.display = 'none';
+            } else {
+                mobileNav.style.display = 'block';
+            }
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 992) {
+                        mobileNav.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+            
+            // In a real application, you would send this data to a server
+            // For now, we'll just show an alert
+            alert(`Thank you for your interest in Rank Prompt Google Cloud Solution, ${formData.name}! \n\nWe will contact you at ${formData.email} shortly about: ${formData.interest}.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Helper functions for button clicks
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('a[href="#contact"]').classList.add('active');
+        }
+        
+        function scrollToSolution() {
+            document.getElementById('solution').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('a[href="#solution"]').classList.add('active');
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 992) {
+                mobileNav.style.display = 'none';
+            }
+        });
+        
+        // Set initial active nav link
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set features as active by default
+            document.querySelector('a[href="#features"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>
